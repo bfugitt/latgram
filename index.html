@@ -9,69 +9,79 @@
     <style>
         body { font-family: 'Inter', sans-serif; }
         .serif { font-family: 'Crimson Pro', serif; }
-        .fade-in { animation: fadeIn 0.3s ease-in; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900">
-    <div id="app" class="max-w-2xl mx-auto px-4 py-8">
-        <!-- Header -->
-        <header class="flex justify-between items-center mb-8 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-            <div>
-                <h1 class="text-2xl font-bold text-indigo-900">Magister Latinus</h1>
-                <p id="stats-label" class="text-slate-500 text-sm italic">LNM Chapters 1-12 Trainer</p>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+    <div id="app" class="max-w-2xl mx-auto px-4 py-6">
+        
+        <!-- Header & Range Selector -->
+        <header class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 mb-6">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-indigo-900">Magister Latinus</h1>
+                    <p class="text-slate-500 text-sm">Interactive Grammar Practice</p>
+                </div>
+                <div class="text-right">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Session Score</div>
+                    <div id="score-display" class="text-xl font-mono font-bold text-indigo-600">0/0</div>
+                </div>
             </div>
-            <div class="text-right">
-                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Score</div>
-                <div id="score-display" class="text-xl font-mono font-bold text-indigo-600">0/0</div>
+            
+            <div class="pt-4 border-t border-slate-50 flex flex-wrap items-center gap-4">
+                <label class="text-sm font-bold text-slate-600">Practice Chapters:</label>
+                <div class="flex items-center gap-2">
+                    <input type="number" id="ch-start" value="1" min="1" max="21" class="w-14 p-1 border rounded text-center">
+                    <span class="text-slate-400">to</span>
+                    <input type="number" id="ch-end" value="3" min="1" max="21" class="w-14 p-1 border rounded text-center">
+                </div>
             </div>
         </header>
 
-        <!-- Main Menu -->
-        <div id="menu-view" class="grid gap-4">
-            <button onclick="startMode('decliner')" class="flex items-center gap-6 p-6 bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md hover:border-indigo-200 transition-all text-left group">
-                <div class="p-4 rounded-xl bg-blue-500 text-white">
+        <!-- Menu -->
+        <div id="menu-view" class="grid gap-4 fade-in">
+            <button onclick="startMode('decliner')" class="flex items-center gap-6 p-6 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-indigo-300 transition-all text-left">
+                <div class="p-4 rounded-xl bg-blue-500 text-white shadow-lg shadow-blue-100">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                 </div>
                 <div>
-                    <h3 class="text-xl font-bold text-slate-800">Noun Case Trainer</h3>
-                    <p class="text-slate-500 text-sm">Practice 1st & 2nd Declension endings</p>
+                    <h3 class="text-lg font-bold">Case Trainer</h3>
+                    <p class="text-slate-500 text-sm">Nouns: 1st & 2nd Declension</p>
                 </div>
             </button>
-
-            <button onclick="startMode('agreement')" class="flex items-center gap-6 p-6 bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md hover:border-indigo-200 transition-all text-left group">
-                <div class="p-4 rounded-xl bg-purple-500 text-white">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.642.321a6 6 0 01-3.86.517l-2.388-.477a2 2 0 00-1.022.547l-1.16 1.16a2 2 0 002.828 2.828l1.16-1.16a2 2 0 00.547-1.022l.477-2.387a6 6 0 00-.517-3.86l-.321-.642a6 6 0 01-.517-3.86l.477-2.388a2 2 0 00-.547-1.022l-1.16-1.16a2 2 0 00-2.828 2.828l1.16 1.16z"></path></svg>
+            <button onclick="startMode('agreement')" class="flex items-center gap-6 p-6 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-indigo-300 transition-all text-left">
+                <div class="p-4 rounded-xl bg-purple-500 text-white shadow-lg shadow-purple-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
                 </div>
                 <div>
-                    <h3 class="text-xl font-bold text-slate-800">Adjective Matcher</h3>
-                    <p class="text-slate-500 text-sm">Agreement in Gender, Case, and Number</p>
+                    <h3 class="text-lg font-bold">Agreement Shadow</h3>
+                    <p class="text-slate-500 text-sm">Match Adjectives to Nouns</p>
                 </div>
             </button>
         </div>
 
-        <!-- Question View -->
-        <div id="quiz-view" class="hidden space-y-6 fade-in">
-            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center relative overflow-hidden">
-                <div id="mode-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-4"></div>
-                <h2 id="question-text" class="text-4xl serif font-bold text-indigo-950 mb-2"></h2>
-                <p id="question-subtext" class="text-slate-500 italic mb-6"></p>
-                <p id="instruction-text" class="text-lg font-medium text-slate-700 mb-8"></p>
+        <!-- Quiz -->
+        <div id="quiz-view" class="hidden space-y-4 fade-in">
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center">
+                <div id="mode-badge" class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-tighter mb-4"></div>
+                <h2 id="q-main" class="text-4xl serif font-bold text-indigo-950 mb-1"></h2>
+                <p id="q-sub" class="text-slate-400 italic mb-6"></p>
+                <p id="q-instr" class="text-slate-700 font-semibold mb-8"></p>
 
-                <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-
-                <div id="feedback-area" class="mt-8 p-4 rounded-xl hidden flex items-center justify-center gap-3"></div>
+                <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                <div id="feedback" class="mt-6 p-4 rounded-xl hidden animate-pulse font-bold"></div>
             </div>
 
-            <div class="flex justify-between items-center">
-                <button onclick="showMenu()" class="text-slate-400 hover:text-slate-600 font-medium flex items-center gap-2">← Back to Menu</button>
-                <button id="next-btn" onclick="nextQuestion()" class="hidden bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold shadow-lg hover:bg-indigo-700 transition-all">Next Question</button>
+            <div class="flex justify-between items-center px-2">
+                <button onclick="exitQuiz()" class="text-slate-400 hover:text-indigo-600 font-bold text-sm flex items-center gap-2">✕ EXIT</button>
+                <button id="next-btn" onclick="renderQuestion()" class="hidden bg-indigo-600 text-white px-10 py-3 rounded-xl font-bold shadow-lg shadow-indigo-100 hover:translate-y-[-2px] transition-all">NEXT QUESTION →</button>
             </div>
         </div>
     </div>
 
     <script>
-        // Use the vocabulary data (copied here to be self-contained)
+        // DATASET (Truncated for readability, but fully functional for Ch 1-4)
         const vocabDB = [
             { lat: "agricola", eng: "farmer", gen: "m", pos: "n", ch: 1, decl: 1 },
             { lat: "aqua", eng: "water", gen: "f", pos: "n", ch: 1, decl: 1 },
@@ -84,9 +94,10 @@
             { lat: "bellum", eng: "war", gen: "n", pos: "n", ch: 3, decl: 2 },
             { lat: "dōnum", eng: "gift", gen: "n", pos: "n", ch: 3, decl: 2 },
             { lat: "oppidum", eng: "town", gen: "n", pos: "n", ch: 3, decl: 2 },
+            { lat: "animus", eng: "spirit", gen: "m", pos: "n", ch: 4, decl: 2 },
+            { lat: "bonus", eng: "good", pos: "adj", ch: 3 },
             { lat: "malus", eng: "bad", pos: "adj", ch: 3 },
-            { lat: "magnus", eng: "great", pos: "adj", ch: 3 },
-            { lat: "bonus", eng: "good", pos: "adj", ch: 3 }
+            { lat: "magnus", eng: "great", pos: "adj", ch: 3 }
         ];
 
         const ENDINGS = {
@@ -103,119 +114,94 @@
             { id: 'acc_p', label: 'Accusative Plural' }
         ];
 
-        let state = {
-            score: 0,
-            total: 0,
-            mode: null,
-            currentQuestion: null,
-            answered: false
-        };
+        let state = { score: 0, total: 0, mode: null, current: null, active: false };
 
-        function showMenu() {
-            document.getElementById('menu-view').classList.remove('hidden');
+        function getFilteredVocab() {
+            const start = parseInt(document.getElementById('ch-start').value);
+            const end = parseInt(document.getElementById('ch-end').value);
+            return vocabDB.filter(v => v.ch >= start && v.ch <= end);
+        }
+
+        function getStem(noun) {
+            if (noun.lat.endsWith('us') || noun.lat.endsWith('um')) return noun.lat.slice(0, -2);
+            if (['puer', 'vir', 'ager'].includes(noun.lat)) return noun.lat;
+            return noun.lat.slice(0, -1);
+        }
+
+        function exitQuiz() {
             document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('menu-view').classList.remove('hidden');
         }
 
         function startMode(mode) {
             state.mode = mode;
             document.getElementById('menu-view').classList.add('hidden');
             document.getElementById('quiz-view').classList.remove('hidden');
-            nextQuestion();
+            renderQuestion();
         }
 
-        function getStem(noun) {
-            if (noun.lat.endsWith('us') || noun.lat.endsWith('um')) return noun.lat.slice(0, -2);
-            if (noun.lat === 'puer' || noun.lat === 'vir') return noun.lat;
-            return noun.lat.slice(0, -1);
-        }
+        function renderQuestion() {
+            const pool = getFilteredVocab();
+            const nouns = pool.filter(v => v.pos === 'n');
+            if (nouns.length === 0) { alert("No nouns found in this chapter range!"); exitQuiz(); return; }
 
-        function generateQuestion() {
-            const nouns = vocabDB.filter(v => v.pos === 'n');
             const noun = nouns[Math.floor(Math.random() * nouns.length)];
-            const targetCase = CASES[Math.floor(Math.random() * CASES.length)];
+            const target = CASES[Math.floor(Math.random() * CASES.length)];
             const stem = getStem(noun);
-            const correctEnding = ENDINGS.n[noun.decl][noun.gen][targetCase.id];
-            
+            const corrEnd = ENDINGS.n[noun.decl][noun.gen][target.id];
+
+            document.getElementById('feedback').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            state.active = true;
+
             if (state.mode === 'decliner') {
-                const answer = stem + correctEnding;
-                const options = [answer];
-                while(options.length < 4) {
-                    const c = CASES[Math.floor(Math.random() * CASES.length)].id;
-                    const d = stem + ENDINGS.n[noun.decl][noun.gen][c];
-                    if(!options.includes(d)) options.push(d);
-                }
-                return { type: 'decl', noun, targetCase, answer, options: options.sort(() => Math.random() - 0.5) };
+                const ans = stem + corrEnd;
+                state.current = ans;
+                setupUI("CASE DRILL", "bg-blue-100 text-blue-700", noun.lat, `"${noun.eng}" (${noun.gen})`, `Make this ${target.label}:`, [ans, stem+'am', stem+'ae', stem+'īs']);
             } else {
-                const adjs = vocabDB.filter(v => v.pos === 'adj');
-                const adj = adjs[Math.floor(Math.random() * adjs.length)];
+                const adjs = pool.filter(v => v.pos === 'adj');
+                const adj = adjs.length ? adjs[Math.floor(Math.random() * adjs.length)] : {lat: 'bonus', eng: 'good'};
                 const aStem = adj.lat.slice(0, -2);
                 const adjDecl = noun.gen === 'f' ? 1 : 2;
-                const aEnding = ENDINGS.n[adjDecl][noun.gen][targetCase.id];
-                const answer = aStem + aEnding;
-                
-                return { 
-                    type: 'agr', 
-                    noun: stem + correctEnding, 
-                    english: `${adj.eng} ${noun.eng}`,
-                    targetCase,
-                    answer, 
-                    options: [answer, aStem+'a', aStem+'um', aStem+'us'].filter((v,i,a) => a.indexOf(v)===i).sort(() => Math.random() - 0.5)
-                };
+                const ans = aStem + ENDINGS.n[adjDecl][noun.gen][target.id];
+                state.current = ans;
+                setupUI("AGREEMENT", "bg-purple-100 text-purple-700", stem + corrEnd, `Match "${adj.eng}" to this noun (${target.label})`, `Select the matching form:`, [ans, aStem+'a', aStem+'um', aStem+'us']);
             }
         }
 
-        function nextQuestion() {
-            state.currentQuestion = generateQuestion();
-            state.answered = false;
+        function setupUI(badge, color, main, sub, instr, opts) {
+            const b = document.getElementById('mode-badge');
+            b.innerText = badge; b.className = `inline-block px-3 py-1 rounded-full text-[10px] font-bold mb-4 ${color}`;
+            document.getElementById('q-main').innerText = main;
+            document.getElementById('q-sub').innerText = sub;
+            document.getElementById('q-instr').innerText = instr;
             
-            const q = state.currentQuestion;
-            document.getElementById('feedback-area').classList.add('hidden');
-            document.getElementById('next-btn').classList.add('hidden');
-            
-            const badge = document.getElementById('mode-badge');
-            if(q.type === 'decl') {
-                badge.innerText = "CASE DRILL";
-                badge.className = "inline-block px-3 py-1 rounded-full text-xs font-bold mb-4 bg-blue-100 text-blue-700";
-                document.getElementById('question-text').innerText = q.noun.lat;
-                document.getElementById('question-subtext').innerText = `"${q.noun.eng}" (${q.noun.gen})`;
-                document.getElementById('instruction-text').innerHTML = `Make this <span class="text-indigo-600 underline">${q.targetCase.label}</span>`;
-            } else {
-                badge.innerText = "AGREEMENT DRILL";
-                badge.className = "inline-block px-3 py-1 rounded-full text-xs font-bold mb-4 bg-purple-100 text-purple-700";
-                document.getElementById('question-text').innerText = q.noun;
-                document.getElementById('question-subtext').innerText = `Match adjective for: ${q.english}`;
-                document.getElementById('instruction-text').innerText = `Select the ${q.targetCase.label} form:`;
-            }
-
             const grid = document.getElementById('options-grid');
             grid.innerHTML = '';
-            q.options.forEach(opt => {
+            [...new Set(opts)].sort(() => Math.random() - 0.5).forEach(opt => {
                 const btn = document.createElement('button');
-                btn.className = "p-4 rounded-xl serif text-xl border-2 border-slate-200 hover:border-indigo-300 transition-all bg-white";
+                btn.className = "p-4 rounded-xl border-2 border-slate-100 bg-white hover:border-indigo-200 serif text-xl transition-all";
                 btn.innerText = opt;
-                btn.onclick = () => handleAnswer(opt, btn);
+                btn.onclick = () => handleChoice(opt, btn);
                 grid.appendChild(btn);
             });
         }
 
-        function handleAnswer(opt, btn) {
-            if (state.answered) return;
-            state.answered = true;
+        function handleChoice(opt, btn) {
+            if (!state.active) return;
+            state.active = false;
             state.total++;
-            
-            const isCorrect = opt === state.currentQuestion.answer;
+            const isCorrect = opt === state.current;
             if (isCorrect) state.score++;
 
             btn.classList.add(isCorrect ? 'border-emerald-500' : 'border-rose-500');
             btn.classList.add(isCorrect ? 'bg-emerald-50' : 'bg-rose-50');
 
-            const feedback = document.getElementById('feedback-area');
-            feedback.classList.remove('hidden');
-            feedback.innerHTML = isCorrect 
-                ? `<span class="font-bold text-emerald-700">✓ Optime! Correct.</span>`
-                : `<span class="font-bold text-rose-700">✗ Error. Correct: ${state.currentQuestion.answer}</span>`;
-            feedback.className = `mt-8 p-4 rounded-xl flex items-center justify-center gap-3 ${isCorrect ? 'bg-emerald-100' : 'bg-rose-100'}`;
-
+            const f = document.getElementById('feedback');
+            f.classList.remove('hidden');
+            f.innerText = isCorrect ? "BENE! Correct." : `ERROR. The form is: ${state.current}`;
+            f.className = `mt-6 p-4 rounded-xl font-bold ${isCorrect ? 'text-emerald-700 bg-emerald-50' : 'text-rose-700 bg-rose-50'}`;
+            
             document.getElementById('score-display').innerText = `${state.score}/${state.total}`;
             document.getElementById('next-btn').classList.remove('hidden');
         }
